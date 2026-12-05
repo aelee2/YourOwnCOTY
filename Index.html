@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Color of the Year — Intention Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1c1a17;
+      --muted: #6e685f;
+      --border: #e6e1d8;
+      --accent: #1c1a17;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(28, 26, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* --- TOP PANNING 100-SWATCH PANTONE RIBBON --- */
+    .ribbon-wrapper {
+      width: 100%;
+      background: #f2efe9;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 20;
+    }
+
+    .ribbon-wrapper::before,
+    .ribbon-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 56px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .ribbon-wrapper::before {
+      left: 0;
+      background: linear-gradient(to right, #f2efe9, rgba(242, 239, 233, 0));
+    }
+
+    .ribbon-wrapper::after {
+      right: 0;
+      background: linear-gradient(to left, #f2efe9, rgba(242, 239, 233, 0));
+    }
+
+    .ribbon-track {
+      display: flex;
+      gap: 10px;
+      width: max-content;
+      animation: marqueeScroll 95s linear infinite;
+      padding-left: 10px;
+    }
+
+    .ribbon-wrapper:hover .ribbon-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .mini-chip {
+      width: 68px;
+      background: #ffffff;
+      border-radius: 5px;
+      padding: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mini-chip:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .mini-chip-color {
+      height: 54px;
+      border-radius: 3px;
+      width: 100%;
+    }
+
+    .mini-chip-meta {
+      padding: 4px 2px 1px;
+      font-size: 7.5px;
+      line-height: 1.2;
+      color: #222;
+    }
+
+    .mini-chip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 7px;
+      color: #111;
+    }
+
+    .mini-chip-name {
+      color: #555;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-chip-hex {
+      font-family: monospace;
+      font-size: 6.5px;
+      color: #888;
+    }
+
+    /* --- TOAST NOTIFICATION --- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1c1a17;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* --- MAIN CONTAINER --- */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* --- HERO / LANDING SECTION --- */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 40px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 720px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 26px 22px;
+        gap: 28px;
+        text-align: center;
+      }
+    }
+
+    /* Official-style 2027 Pantone Chip */
+    .pantone-hero-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.11);
+      border: 1px solid #e4e4e4;
+      max-width: 260px;
+      margin: 0 auto;
+      width: 100%;
+      text-align: left;
+    }
+
+    .pantone-hero-swatch {
+      background-color: #82D4D3;
+      height: 215px;
+      border-radius: 5px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+
+    .pantone-hero-badge {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: #163636;
+    }
+
+    .pantone-hero-info {
+      padding: 14px 4px 4px;
+    }
+
+    .pantone-hero-title {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.03em;
+      color: #111;
+      line-height: 1.1;
+    }
+
+    .pantone-hero-code {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-top: 3px;
+    }
+
+    .pantone-hero-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1c1a17;
+      margin-top: 6px;
+    }
+
+    .pantone-hero-specs {
+      font-size: 11px;
+      font-family: monospace;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    .hero-copy .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #3b8d8c;
+      margin-bottom: 10px;
+    }
+
+    .hero-copy h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 4.4vw, 44px);
+      line-height: 1.12;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .btn-row {
+        justify-content: center;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #33302b;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f4f1eb;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #eae4d9;
+    }
+
+    /* --- QUIZ SECTION --- */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 600px) {
+      .quiz-card {
+        padding: 24px 18px;
+      }
+    }
+
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .step-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .mode-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .mode-toggle:hover {
+      background: #f5f2ec;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #eee9e0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #1c1a17;
+      width: 10%;
+      transition: width 0.35s ease;
+    }
+
+    .question-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .question-prompt {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .word-chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #faf8f5;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .word-chip:hover {
+      border-color: #1c1a17;
+      background: #f0ece3;
+    }
+
+    .word-chip.selected {
+      background: #1c1a17;
+      color: #ffffff;
+      border-color: #1c1a17;
+    }
+
+    .custom-input-group {
+      margin-bottom: 26px;
+    }
+
+    .custom-input-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      font-family: inherit;
+      background: #fcfbf9;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: #1c1a17;
+      background: #fff;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Overview all-10 list */
+    .all-questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .overview-item {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fcfbf9;
+    }
+
+    .overview-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .overview-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* --- RESULT SECTION --- */
+    .friend-banner {
+      background: #1c1a17;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .friend-banner p {
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    .friend-banner .btn-make-own {
+      background: #82D4D3;
+      color: #102a2a;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .friend-banner .btn-make-own:hover {
+      filter: brightness(1.05);
+    }
+
+    .result-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 34px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 740px) {
+      .result-layout {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+      }
+    }
+
+    .custom-pantone-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      border: 1px solid #e5e5e5;
+      max-width: 300px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .custom-swatch-block {
+      height: 245px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      transition: background-color 0.4s ease;
+    }
+
+    .swatch-year-tag {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.85);
+      color: #111;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .custom-card-meta {
+      padding: 16px 4px 4px;
+    }
+
+    .custom-card-brand {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.03em;
+      color: #111;
+    }
+
+    .custom-card-code {
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-top: 2px;
+    }
+
+    .custom-card-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1c1a17;
+      margin-top: 6px;
+    }
+
+    .custom-card-tech {
+      font-family: monospace;
+      font-size: 11.5px;
+      color: #666;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .result-details h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 34px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .result-reflection {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .words-pill-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .distilled-word {
+      background: #f4f1eb;
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .share-section {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 8px;
+    }
+
+    .share-section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      color: #fff;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.93;
+    }
+
+    .btn-x { background: #0f1419; }
+    .btn-twitter { background: #1d9bf0; }
+    .btn-facebook { background: #1877f2; }
+    .btn-instagram {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .utility-actions .btn {
+      flex: 1;
+      min-width: 140px;
+      font-size: 13.5px;
+      padding: 11px 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP PANNING RIBBON OF 100 PANTONE CHIPS (DARK TO LIGHT RAINBOW) -->
+  <div class="ribbon-wrapper" title="Click any swatch to copy its HEX code">
+    <div class="ribbon-track" id="pantoneRibbon"></div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <main class="container">
+
+    <!-- 1. LANDING / HERO VIEW -->
+    <section id="heroView" class="hero-grid">
+      <div class="pantone-hero-card">
+        <div class="pantone-hero-swatch">
+          <span class="pantone-hero-badge">2027 Color of the Year</span>
+        </div>
+        <div class="pantone-hero-info">
+          <div class="pantone-hero-title">PANTONE®</div>
+          <div class="pantone-hero-code">14-4812 TCX</div>
+          <div class="pantone-hero-sub">Aqua Splash</div>
+          <div class="pantone-hero-specs">HEX #82D4D3 · RGB 130, 212, 211</div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="eyebrow">2027 Sensory Color Ritual</div>
+        <h1>Did Aqua Splash not hit the mark for you this year?</h1>
+        <p>
+          Find out your own color of the year. Answer 10 short prompts about the feelings, pace, and textures you want 2027 to hold—and we will distill your 10 words into a custom Pantone-style swatch card you can save and share with friends.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="startQuiz()">Find Your 2027 Color →</button>
+          <button class="btn btn-secondary" onclick="startQuiz(true)">View All 10 Questions</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ VIEW -->
+    <section id="quizView" class="quiz-card hidden">
+      <div class="quiz-topbar">
+        <span class="step-label" id="stepLabel">Question 1 of 10</span>
+        <button class="mode-toggle" id="modeToggleBtn" onclick="toggleQuizMode()">View all 10 at once</button>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Single-Card Wizard View -->
+      <div id="singleQuestionContainer">
+        <h2 class="question-title" id="qTitle"></h2>
+        <p class="question-prompt" id="qPrompt"></p>
+        <div class="chips-grid" id="qChips"></div>
+        <div class="custom-input-group">
+          <label for="qCustomInput">Or type your own feeling word / short phrase:</label>
+          <input type="text" id="qCustomInput" class="text-input" placeholder="e.g., sun-drenched, grounded, unhurried..." />
+        </div>
+        <div class="quiz-nav">
+          <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Back</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+        </div>
+      </div>
+
+      <!-- All-10 Overview View -->
+      <div id="allQuestionsContainer" class="hidden">
+        <div class="all-questions-list" id="allQuestionsList"></div>
+        <div class="quiz-nav">
+          <button class="btn btn-secondary" onclick="toggleQuizMode()">← Single-Card View</button>
+          <button class="btn btn-primary" onclick="revealColor()">Reveal My 2027 Color ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULT VIEW -->
+    <section id="resultView" class="hidden">
+      <!-- Shown when arriving via a friend's shared link -->
+      <div id="friendReferralBanner" class="friend-banner hidden">
+        <p>✨ Someone shared their bespoke <strong>2027 Color of the Year</strong> with you! Want to discover yours?</p>
+        <button class="btn-make-own" onclick="resetAndStart()">Make Your Own 2027 Color →</button>
+      </div>
+
+      <div class="result-layout">
+        <!-- Custom Pantone Swatch Card -->
+        <div class="custom-pantone-card" id="swatchCard">
+          <div class="custom-swatch-block" id="resultSwatchBlock">
+            <span class="swatch-year-tag">2027 INTENTION SWATCH</span>
+          </div>
+          <div class="custom-card-meta">
+            <div class="custom-card-brand">PANTONE®</div>
+            <div class="custom-card-code" id="resultCode">17-2027 TCX</div>
+            <div class="custom-card-name" id="resultName">Sunlit Sage</div>
+            <div class="custom-card-tech" id="resultTech">HEX #8AA399 · RGB 138, 163, 153</div>
+          </div>
+        </div>
+
+        <!-- Reflection & Social Sharing -->
+        <div class="result-details">
+          <div class="eyebrow" style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6e685f;margin-bottom:6px;">Your 2027 Chromatic Intention</div>
+          <h2 id="resultHeadline">Sunlit Sage</h2>
+          <p class="result-reflection" id="resultReflection"></p>
+
+          <div class="words-pill-box" id="resultWordsList"></div>
+
+          <div class="share-section">
+            <div class="share-section-title">Share Your 2027 Color &amp; Challenge Friends</div>
+            <div class="social-grid">
+              <button class="social-btn btn-x" onclick="shareToSocial('x')">
+                <span>𝕏</span> Post on X
+              </button>
+              <button class="social-btn btn-twitter" onclick="shareToSocial('twitter')">
+                <span>🐦</span> Share on Twitter
+              </button>
+              <button class="social-btn btn-facebook" onclick="shareToSocial('facebook')">
+                <span>f</span> Share on Facebook
+              </button>
+              <button class="social-btn btn-instagram" onclick="shareToSocial('instagram')">
+                <span>📸</span> Share to Instagram
+              </button>
+            </div>
+
+            <div class="utility-actions">
+              <button class="btn btn-primary" onclick="copyShareLink()">🔗 Copy Shareable Link</button>
+              <button class="btn btn-secondary" onclick="downloadCardPNG()">⬇ Save Card PNG</button>
+              <button class="btn btn-secondary" onclick="resetAndStart()">↺ Make Your Own / Retake</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================
+       1. TOP PANNING RIBBON: 100 PANTONE CHIPS (DARK TO LIGHT RAINBOW)
+       ========================================================= */
+    const pantoneNames = [
+      "Obsidian Ember", "Midnight Garnet", "Deep Mahogany", "Velvet Bordeaux", "Roasted Cacao",
+      "Spiced Clove", "Smoked Paprika", "Rich Terracotta", "Burnished Copper", "Autumn Ochre",
+      "Espresso Bean", "Dark Amber", "Toasted Marigold", "Golden Saffron", "Deep Olive",
+      "Forest Moss", "Pine Shadow", "Emerald Depth", "Dark Jade", "Abyssal Teal",
+      "Midnight Ocean", "Deep Cobalt", "Indigo Night", "Plum Shadow", "Dark Aubergine",
+      "Crimson Velvet", "Ruby Dusk", "Rustic Clay", "Sienna Earth", "Cinnamon Bark",
+      "Warm Bronze", "Honeyed Amber", "Mustard Seed", "Mossy Fern", "Hunter Green",
+      "Eucalyptus Leaf", "Deep Spruce", "Aegean Blue", "Sapphire Dusk", "Royal Iris",
+      "Mulberry Wine", "Damask Rose", "Terracotta Sun", "Persimmon Glow", "Burnt Honey",
+      "Marigold Warmth", "Chartreuse Leaf", "Meadow Sage", "Viridian Mist", "Lagoon Teal",
+      "Cerulean Tide", "Cornflower Dusk", "Periwinkle Shade", "Orchid Velvet", "Berry Sorbet",
+      "Coral Clay", "Apricot Nectar", "Warm Ochre", "Sunlit Olive", "Fresh Basil",
+      "Seafoam Jade", "Aqua Splash", "Skyward Blue", "Lavender Mist", "Heather Bloom",
+      "Peony Blush", "Peach Terracotta", "Golden Straw", "Pear Blossom", "Mint Leaf",
+      "Glacier Aqua", "Breezy Cerulean", "Wisteria Tint", "Lilac Haze", "Rosewater",
+      "Sunlit Apricot", "Buttercream", "Pistachio Milk", "Celadon Mist", "Soft Turquoise",
+      "Powder Blue", "Periwinkle Air", "Orchid Frost", "Blush Petal", "Warm Sand",
+      "Vanilla Bean", "Pale Sage", "Sea Glass", "Morning Sky", "Cloud Lavender",
+      "Ballet Slipper", "Linen Cream", "Chamomile", "Dewdrop Mint", "Ice Aqua",
+      "Horizon Mist", "Soft Iris", "Rose Quartz", "Alabaster Glow", "Pure Sunlight"
+    ];
+
+    function hslToHex(h, s, l) {
+      l /= 100;
+      const a = s * Math.min(l, 1 - l) / 100;
+      const f = n => {
+        const k = (n + h / 30) % 12;
+        const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * color).toString(16).padStart(2, '0');
+      };
+      return `#${f(0)}${f(8)}${f(4)}`.toUpperCase();
+    }
+
+    function buildPantoneRibbon() {
+      const ribbon = document.getElementById('pantoneRibbon');
+      const chips = [];
+
+      for (let i = 0; i < 100; i++) {
+        // Progress 0 -> 1 from dark (16% lightness) to light (89% lightness)
+        const progress = i / 99;
+        const lightness = Math.round(16 + progress * 73);
+        // Sweep across the full rainbow spectrum multiple times smoothly
+        const hue = Math.round((i * 17.5) % 360);
+        const saturation = Math.round(52 + Math.sin(progress * Math.PI) * 24);
+        const hex = hslToHex(hue, saturation, lightness);
+        const codeNum = `${19 - Math.floor(progress * 8)}-${String(1010 + i * 37).slice(0, 4)}`;
+        const name = pantoneNames[i % pantoneNames.length];
+
+        chips.push(`
+          <div class="mini-chip" onclick="copyHex('${hex}', '${name}')" title="${name} (${hex}) — Click to copy">
+            <div class="mini-chip-color" style="background:${hex};"></div>
+            <div class="mini-chip-meta">
+              <div class="mini-chip-brand">PANTONE</div>
+              <div class="mini-chip-name">${name}</div>
+              <div class="mini-chip-hex">${codeNum}</div>
+            </div>
+          </div>
+        `);
+      }
+
+      // Duplicate array once for seamless infinite CSS marquee loop
+      ribbon.innerHTML = chips.join('') + chips.join('');
+    }
+
+    function copyHex(hex, name) {
+      navigator.clipboard?.writeText(hex);
+      showToast(`Copied ${name} (${hex})`);
+    }
+
+    /* =========================================================
+       2. 10 SENSORY QUESTIONS & EMOTION-TO-COLOR ENGINE
+       ========================================================= */
+    const questions = [
+      {
+        title: "1. The Morning Pace",
+        prompt: "When you wake up on an ideal Tuesday in 2027, what is the very first sensation or pace you want to feel?",
+        chips: ["Unhurried", "Sunlit", "Crisp", "Grounded", "Energized", "Peaceful"]
+      },
+      {
+        title: "2. Your Personal Sanctuary",
+        prompt: "If you could bottle the emotional atmosphere of your favorite place to unwind, what word describes how it feels?",
+        chips: ["Cozy", "Airy", "Protected", "Warm", "Serene", "Rooted"]
+      },
+      {
+        title: "3. Energy & Momentum",
+        prompt: "When you are in a state of flow—working with your hands, moving your body, or creating—what word captures that energy?",
+        chips: ["Electric", "Fluid", "Focused", "Vibrant", "Steady", "Unstoppable"]
+      },
+      {
+        title: "4. What You Are Leaving Behind",
+        prompt: "Think of a heavy habit or stressor from 2026 you are letting go of; what is the exact opposite feeling you want in its place?",
+        chips: ["Lightness", "Freedom", "Ease", "Clarity", "Spacious", "Unburdened"]
+      },
+      {
+        title: "5. Connection",
+        prompt: "When you spend time with the people (or pets) you love most in 2027, what is the core emotional takeaway?",
+        chips: ["Radiant", "Tender", "Joyful", "Present", "Playful", "Heartfelt"]
+      },
+      {
+        title: "6. Courage & Growth",
+        prompt: "If you step outside your comfort zone this coming year, what word describes the quiet confidence or boldness you want to carry?",
+        chips: ["Fearless", "Magnetic", "Audacious", "Resilient", "Poised", "Fierce"]
+      },
+      {
+        title: "7. Sensory Texture",
+        prompt: "If 2027 had a physical texture—like raw linen, warm sun on skin, cool glass, or rich velvet—what feeling does it evoke?",
+        chips: ["Luminous", "Velvety", "Breezy", "Earthy", "Silky", "Textured"]
+      },
+      {
+        title: "8. Rest & Restoration",
+        prompt: "When you close the door at the end of a long, full day, what word represents the type of rest you want to experience?",
+        chips: ["Deep", "Restorative", "Still", "Dreamy", "Replenished", "Soft"]
+      },
+      {
+        title: "9. Play & Curiosity",
+        prompt: "When you are learning something new or having fun with no pressure to be 'productive,' what word sums up that mindset?",
+        chips: ["Wonder", "Sparkling", "Curious", "Whimsical", "Adventurous", "Free-spirited"]
+      },
+      {
+        title: "10. The December 2027 Reflection",
+        prompt: "Fast-forward a year from now—if you look back on 2027 and feel deeply proud of how you lived it, what single word defines that satisfaction?",
+        chips: ["Whole", "Fulfilled", "Aligned", "Blooming", "Triumphant", "Grateful"]
+      }
+    ];
+
+    // Semantic color vectors (Hue 0-360, Saturation 0-100, Lightness 0-100)
+    const semanticProfiles = [
+      { keys: ["sun", "warm", "cozy", "radiant", "joy", "golden", "glow", "heart", "grateful", "honey"], h: 36, s: 78, l: 62 },
+      { keys: ["electric", "fierce", "bold", "audacious", "fearless", "triumph", "magnetic", "spark", "vibrant"], h: 12, s: 82, l: 54 },
+      { keys: ["earth", "ground", "root", "steady", "textured", "raw", "linen", "whole", "aligned"], h: 28, s: 44, l: 48 },
+      { keys: ["sage", "bloom", "grow", "forest", "fresh", "restor", "replenish", "calm", "peace"], h: 142, s: 38, l: 55 },
+      { keys: ["breez", "airy", "light", "free", "spacious", "fluid", "aqua", "crisp", "clarity", "ease"], h: 186, s: 58, l: 68 },
+      { keys: ["serene", "still", "deep", "focus", "poised", "ocean", "sky", "present", "unhurried"], h: 214, s: 54, l: 50 },
+      { keys: ["dream", "wonder", "whims", "velvet", "soft", "tender", "curious", "play", "mystic"], h: 274, s: 48, l: 62 },
+      { keys: ["blush", "love", "kind", "sweet", "fulfilled", "gentle"], h: 342, s: 62, l: 68 }
+    ];
+
+    let answers = new Array(10).fill("");
+    let currentStep = 0;
+    let isOverviewMode = false;
+    let currentResult = null;
+
+    /* =========================================================
+       3. QUIZ NAVIGATION & STATE
+       ========================================================= */
+    function startQuiz(openOverview = false) {
+      document.getElementById('heroView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+      isOverviewMode = openOverview;
+      renderQuizState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAndStart() {
+      // Clear ?c= query param without reloading
+      const url = new URL(window.location.href);
+      url.searchParams.delete('c');
+      window.history.replaceState({}, '', url.toString());
+
+      answers = new Array(10).fill("");
+      currentStep = 0;
+      document.getElementById('friendReferralBanner').classList.add('hidden');
+      startQuiz(false);
+    }
+
+    function toggleQuizMode() {
+      saveCurrentStepInput();
+      isOverviewMode = !isOverviewMode;
+      renderQuizState();
+    }
+
+    function renderQuizState() {
+      const singleBox = document.getElementById('singleQuestionContainer');
+      const allBox = document.getElementById('allQuestionsContainer');
+      const toggleBtn = document.getElementById('modeToggleBtn');
+      const stepLabel = document.getElementById('stepLabel');
+      const progressFill = document.getElementById('progressFill');
+
+      if (isOverviewMode) {
+        singleBox.classList.add('hidden');
+        allBox.classList.remove('hidden');
+        toggleBtn.textContent = "Switch to card-by-card";
+        stepLabel.textContent = "All 10 Intention Prompts";
+        progressFill.style.width = "100%";
+        renderAllQuestionsOverview();
+      } else {
+        allBox.classList.add('hidden');
+        singleBox.classList.remove('hidden');
+        toggleBtn.textContent = "View all 10 at once";
+        renderSingleQuestion();
+      }
+    }
+
+    function renderSingleQuestion() {
+      const q = questions[currentStep];
+      document.getElementById('stepLabel').textContent = `Question ${currentStep + 1} of 10`;
+      document.getElementById('progressFill').style.width = `${((currentStep + 1) / 10) * 100}%`;
+      document.getElementById('qTitle').textContent = q.title;
+      document.getElementById('qPrompt').textContent = q.prompt;
+
+      const currentVal = answers[currentStep] || "";
+      const inputEl = document.getElementById('qCustomInput');
+      inputEl.value = currentVal;
+
+      const chipsEl = document.getElementById('qChips');
+      chipsEl.innerHTML = q.chips.map(chip => {
+        const isSel = currentVal.toLowerCase() === chip.toLowerCase();
+        return `<button type="button" class="word-chip ${isSel ? 'selected' : ''}" onclick="selectChip('${chip}')">${chip}</button>`;
+      }).join('');
+
+      document.getElementById('prevBtn').style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+      document.getElementById('nextBtn').textContent = currentStep === 9 ? 'Reveal My 2027 Color ✨' : 'Next Question →';
+    }
+
+    function selectChip(word) {
+      answers[currentStep] = word;
+      document.getElementById('qCustomInput').value = word;
+      renderSingleQuestion();
+    }
+
+    function saveCurrentStepInput() {
+      if (!isOverviewMode) {
+        const val = document.getElementById('qCustomInput').value.trim();
+        if (val) answers[currentStep] = val;
+      }
+    }
+
+    function nextQuestion() {
+      saveCurrentStepInput();
+      if (!answers[currentStep]) {
+        // Pick first suggested chip if left blank so user never gets stuck
+        answers[currentStep] = questions[currentStep].chips[0];
+      }
+      if (currentStep < 9) {
+        currentStep++;
+        renderSingleQuestion();
+      } else {
+        revealColor();
+      }
+    }
+
+    function prevQuestion() {
+      saveCurrentStepInput();
+      if (currentStep > 0) {
+        currentStep--;
+        renderSingleQuestion();
+      }
+    }
+
+    function renderAllQuestionsOverview() {
+      const container = document.getElementById('allQuestionsList');
+      container.innerHTML = questions.map((q, idx) => {
+        const val = answers[idx] || "";
+        const chipsHtml = q.chips.map(chip => {
+          const isSel = val.toLowerCase() === chip.toLowerCase();
+          return `<button type="button" class="word-chip ${isSel ? 'selected' : ''}" onclick="selectOverviewChip(${idx}, '${chip}')">${chip}</button>`;
+        }).join('');
+
+        return `
+          <div class="overview-item">
+            <h4>${q.title}</h4>
+            <p>${q.prompt}</p>
+            <div class="chips-grid" style="margin-bottom:10px;">${chipsHtml}</div>
+            <input type="text" class="text-input" value="${val}" placeholder="Or type your own word..." oninput="answers[${idx}] = this.value" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectOverviewChip(idx, word) {
+      answers[idx] = word;
+      renderAllQuestionsOverview();
+    }
+
+    /* =========================================================
+       4. BESPOKE COLOR SYNTHESIS & POETIC NAMING
+       ========================================================= */
+    function synthesizeColorFromWords(wordList) {
+      const cleanWords = wordList.map((w, i) => (w && w.trim()) ? w.trim() : questions[i].chips[0]);
+
+      let sinSum = 0;
+      let cosSum = 0;
+      let satSum = 0;
+      let lightSum = 0;
+      let weightTotal = 0;
+
+      cleanWords.forEach((word, idx) => {
+        const lower = word.toLowerCase();
+        let matched = false;
+
+        semanticProfiles.forEach(prof => {
+          if (prof.keys.some(k => lower.includes(k))) {
+            const rad = (prof.h * Math.PI) / 180;
+            sinSum += Math.sin(rad) * 1.6;
+            cosSum += Math.cos(rad) * 1.6;
+            satSum += prof.s * 1.6;
+            lightSum += prof.l * 1.6;
+            weightTotal += 1.6;
+            matched = true;
+          }
+        });
+
+        // Deterministic character hash fallback so every unique word nudges the shade
+        let hash = 0;
+        for (let c = 0; c < lower.length; c++) {
+          hash = lower.charCodeAt(c) + ((hash << 5) - hash);
+        }
+        const pseudoHue = Math.abs(hash + idx * 31) % 360;
+        const pseudoSat = 46 + (Math.abs(hash) % 32);
+        const pseudoLight = 46 + (Math.abs(hash >> 3) % 28);
+
+        const weight = matched ? 0.45 : 1.0;
+        const rad = (pseudoHue * Math.PI) / 180;
+        sinSum += Math.sin(rad) * weight;
+        cosSum += Math.cos(rad) * weight;
+        satSum += pseudoSat * weight;
+        lightSum += pseudoLight * weight;
+        weightTotal += weight;
+      });
+
+      let avgHue = Math.round((Math.atan2(sinSum / weightTotal, cosSum / weightTotal) * 180) / Math.PI);
+      if (avgHue < 0) avgHue += 360;
+      const avgSat = Math.min(84, Math.max(28, Math.round(satSum / weightTotal)));
+      const avgLight = Math.min(76, Math.max(32, Math.round(lightSum / weightTotal)));
+
+      const hex = hslToHex(avgHue, avgSat, avgLight);
+      const rgb = hexToRgb(hex);
+
+      // Generate poetic 2-word Pantone pigment name
+      const lightAdjectives = avgLight > 64
+        ? ["Sunlit", "Luminous", "Morning", "Airy", "Soft", "Dewy"]
+        : avgLight < 45
+          ? ["Velvet", "Deep", "Midnight", "Smoked", "Rich", "Quiet"]
+          : ["Warm", "Wild", "Golden", "Still", "Coastal", "Radiant"];
+
+      let hueNouns = ["Horizon", "Linen", "Mist", "Stone"];
+      if (avgHue < 25 || avgHue >= 340) hueNouns = ["Terracotta", "Ember", "Coral", "Clay", "Peony"];
+      else if (avgHue < 55) hueNouns = ["Ochre", "Marigold", "Honey", "Amber", "Sand"];
+      else if (avgHue < 95) hueNouns = ["Olive", "Meadow", "Moss", "Pear", "Chamomile"];
+      else if (avgHue < 165) hueNouns = ["Sage", "Eucalyptus", "Jade", "Fern", "Celadon"];
+      else if (avgHue < 205) hueNouns = ["Lagoon", "Sea Glass", "Tide", "Glacier", "Stream"];
+      else if (avgHue < 255) hueNouns = ["Cerulean", "Sky", "Indigo", "Harbor", "Cobalt"];
+      else if (avgHue < 305) hueNouns = ["Wisteria", "Iris", "Lavender", "Orchid", "Heather"];
+      else hueNouns = ["Rosewater", "Hibiscus", "Blossom", "Mulberry", "Silk"];
+
+      const adj = lightAdjectives[(avgHue + avgSat) % lightAdjectives.length];
+      const noun = hueNouns[(avgLight + cleanWords[0].length) % hueNouns.length];
+      const pigmentName = `${adj} ${noun}`;
+
+      // Pantone TCX style code: e.g. 15-4127 TCX
+      const prefix = 19 - Math.round(((avgLight - 30) / 50) * 7);
+      const mid = String((avgHue * 17 + avgSat * 13) % 90 + 10).padStart(2, '0');
+      const code = `${prefix}-${mid}27 TCX`;
+
+      return {
+        words: cleanWords,
+        hex,
+        rgb,
+        hsl: `${avgHue}°, ${avgSat}%, ${avgLight}%`,
+        name: pigmentName,
+        code
+      };
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const bigint = parseInt(clean, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `${r}, ${g}, ${b}`;
+    }
+
+    function revealColor() {
+      const result = synthesizeColorFromWords(answers);
+      currentResult = result;
+      updateUrlWithState(result);
+      renderResultView(result, false);
+    }
+
+    function renderResultView(result, isFromFriendLink = false) {
+      currentResult = result;
+      document.getElementById('heroView').classList.add('hidden');
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('resultView').classList.remove('hidden');
+
+      const banner = document.getElementById('friendReferralBanner');
+      if (isFromFriendLink) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      document.getElementById('resultSwatchBlock').style.backgroundColor = result.hex;
+      document.getElementById('resultCode').textContent = result.code;
+      document.getElementById('resultName').textContent = result.name;
+      document.getElementById('resultTech').textContent = `HEX ${result.hex} · RGB ${result.rgb}`;
+      document.getElementById('resultHeadline').textContent = `${result.name} (${result.hex})`;
+
+      const topThree = result.words.slice(0, 3).map(w => w.toLowerCase()).join(', ');
+      const closingWord = result.words[9].toLowerCase();
+      document.getElementById('resultReflection').textContent =
+        `Blending your intentions of ${topThree}, and culminating in a year defined by feeling ${closingWord}, your 2027 palette settles into ${result.name}—a shade built to anchor your days and remind you how you want the year ahead to feel.`;
+
+      document.getElementById('resultWordsList').innerHTML = result.words
+        .map((w, i) => `<span class="distilled-word">${i + 1}. ${escapeHtml(w)}</span>`)
+        .join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    /* =========================================================
+       5. URL ENCODING & SOCIAL MEDIA SHARING (X, TWITTER, FB, IG)
+       ========================================================= */
+    function updateUrlWithState(result) {
+      try {
+        const payload = JSON.stringify({ w: result.words });
+        const encoded = btoa(encodeURIComponent(payload));
+        const url = new URL(window.location.href);
+        url.searchParams.set('c', encoded);
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {
+        console.warn('Could not encode URL state', e);
+      }
+    }
+
+    function getShareUrl() {
+      if (!currentResult) return window.location.href;
+      const url = new URL(window.location.href);
+      const payload = JSON.stringify({ w: currentResult.words });
+      url.searchParams.set('c', btoa(encodeURIComponent(payload)));
+      return url.toString();
+    }
+
+    function shareToSocial(platform) {
+      if (!currentResult) return;
+      const shareUrl = getShareUrl();
+      const topWords = currentResult.words.slice(0, 5).join(' · ');
+      const shareText = `My 2027 Color of the Year is ${currentResult.name} (${currentResult.hex}) — inspired by: ${topWords}. Find out your own 2027 color here:`;
+
+      if (platform === 'x' || platform === 'twitter') {
+        const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+        window.open(intentUrl, '_blank', 'noopener,noreferrer,width=600,height=480');
+      } else if (platform === 'facebook') {
+        const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`;
+        window.open(fbUrl, '_blank', 'noopener,noreferrer,width=620,height=520');
+      } else if (platform === 'instagram') {
+        // Instagram doesn't support direct web URL pre-fill, so we download their swatch PNG,
+        // copy a ready-to-paste caption with their link, and open Instagram.
+        const igCaption = `${shareText}\n${shareUrl}\n#2027ColorOfTheYear #ColorIntention`;
+        navigator.clipboard?.writeText(igCaption);
+        downloadCardPNG(true);
+        showToast('PNG saved & Instagram caption copied! Paste it into your Story or Post.');
+        setTimeout(() => {
+          window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+        }, 900);
+      }
+    }
+
+    function copyShareLink() {
+      const link = getShareUrl();
+      navigator.clipboard?.writeText(link);
+      showToast('Shareable 2027 Color link copied!');
+    }
+
+    function downloadCardPNG(silent = false) {
+      if (!currentResult) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = 1040;
+      const ctx = canvas.getContext('2d');
+
+      // Card background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Outer subtle border
+      ctx.strokeStyle = '#e0dcd3';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, canvas.width - 4, canvas.height - 4);
+
+      // Color swatch block
+      ctx.fillStyle = currentResult.hex;
+      ctx.fillRect(44, 44, canvas.width - 88, 560);
+
+      // Badge inside swatch
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.fillRect(72, 72, 270, 42);
+      ctx.fillStyle = '#111111';
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText('2027 INTENTION SWATCH', 90, 99);
+
+      // Pantone Typography
+      ctx.fillStyle = '#111111';
+      ctx.font = '800 44px Inter, sans-serif';
+      ctx.fillText('PANTONE®', 48, 675);
+
+      ctx.fillStyle = '#444444';
+      ctx.font = '600 28px Inter, sans-serif';
+      ctx.fillText(currentResult.code, 48, 722);
+
+      ctx.fillStyle = '#1c1a17';
+      ctx.font = '700 38px Inter, sans-serif';
+      ctx.fillText(currentResult.name, 48, 778);
+
+      ctx.fillStyle = '#666666';
+      ctx.font = '22px monospace';
+      ctx.fillText(`HEX ${currentResult.hex}  ·  RGB ${currentResult.rgb}`, 48, 824);
+
+      // 10 Words Footer
+      ctx.fillStyle = '#33302b';
+      ctx.font = '500 20px Inter, sans-serif';
+      const line1 = currentResult.words.slice(0, 5).join('  ·  ');
+      const line2 = currentResult.words.slice(5, 10).join('  ·  ');
+      ctx.fillText(line1, 48, 895);
+      ctx.fillText(line2, 48, 932);
+
+      ctx.fillStyle = '#8a8277';
+      ctx.font = 'italic 18px Georgia, serif';
+      ctx.fillText('Create your own 2027 Color of the Year', 48, 990);
+
+      const link = document.createElement('a');
+      link.download = `2027-Color-${currentResult.name.replace(/\s+/g, '-')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      if (!silent) showToast('Saved your 2027 Pantone card PNG!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    /* =========================================================
+       6. INITIALIZE ON PAGE LOAD (CHECK FOR SHARED ?c= LINK)
+       ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      buildPantoneRibbon();
+
+      const params = new URLSearchParams(window.location.search);
+      const sharedCode = params.get('c');
+      if (sharedCode) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(atob(sharedCode)));
+          if (decoded && Array.isArray(decoded.w) && decoded.w.length > 0) {
+            answers = decoded.w.slice(0, 10);
+            while (answers.length < 10) answers.push(questions[answers.length].chips[0]);
+            const sharedResult = synthesizeColorFromWords(answers);
+            renderResultView(sharedResult, true);
+          }
+        } catch (err) {
+          console.warn('Invalid shared color parameter', err);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
